@@ -48,8 +48,8 @@ public class UserServiceImpl implements UserService {
      * @param userEntity The user entity to save.
      */
     @Transactional
-    public void saveUser(UserEntity userEntity) { //TODO resolve the problem with usages
-         this.userRepository.save(userEntity);
+    public UserEntity saveUser(UserEntity userEntity) {
+         return this.userRepository.save(userEntity);
     }
 
     /**

@@ -13,11 +13,12 @@ import java.util.List;
 public interface UserService {
 
     /**
-     * Saves a user entity.
+     * Saves a user entity and returns the persisted instance.
      *
      * @param userEntity The user entity to save.
+     * @return The saved UserEntity.
      */
-    void saveUser(UserEntity userEntity);
+    UserEntity saveUser(UserEntity userEntity);
 
     /**
      * Finds a user by username.
