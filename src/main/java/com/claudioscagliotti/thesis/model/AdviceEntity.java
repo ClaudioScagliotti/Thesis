@@ -53,5 +53,6 @@ public class AdviceEntity {
     @PrePersist
     protected void onCreate() {
         this.creationDate = LocalDateTime.now();
+        this.status= AdviceStatusEnum.UNCOMPLETED;
     }
 }

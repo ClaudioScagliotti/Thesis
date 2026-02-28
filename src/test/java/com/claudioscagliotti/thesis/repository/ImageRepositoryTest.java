@@ -20,6 +20,7 @@ class ImageRepositoryTest {
     @Autowired
     private ImageRepository repository;
     private ImageEntity newImage;
+    private ImageEntity savedImage;
     @BeforeEach
     void setUp() {
         newImage = new ImageEntity();
@@ -27,7 +28,7 @@ class ImageRepositoryTest {
         newImage.setDescription("A sample image");
         newImage.setBase64Data("base64EncodedString");
 
-        ImageEntity savedImage = repository.save(newImage);
+        savedImage = repository.save(newImage);
     }
 
     @AfterEach
@@ -57,13 +58,12 @@ class ImageRepositoryTest {
 
     @Test
     void shouldDeleteImageById() {
-        ImageEntity imageToDelete = repository.findAll().get(0);
         int size = repository.findAll().size();
-        repository.deleteById(imageToDelete.getId());
+        repository.deleteById(savedImage.getId());
 
         List<ImageEntity> remainingImages = repository.findAll();
         BDDAssertions.then(remainingImages.size()).isEqualTo(size-1);
-        BDDAssertions.then(remainingImages.contains(imageToDelete)).isFalse();
+        BDDAssertions.then(remainingImages.contains(savedImage)).isFalse();
     }
 
     @Test

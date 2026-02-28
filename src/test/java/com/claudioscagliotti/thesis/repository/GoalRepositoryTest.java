@@ -48,7 +48,7 @@ class GoalRepositoryTest {
         goal1.setGoalType(goalTypeEntityByType);
         goal1.setGenreEntityList(List.of(action.get(), drama.get()));
         goal1.setCountryOfProductionEntityList(List.of(us, fr));
-        goalRepository.save(goal1);
+        goal1 = goalRepository.save(goal1);
     }
 
     @AfterEach
@@ -66,13 +66,17 @@ class GoalRepositoryTest {
 
     @Test
     void shouldDeleteGoalById() {
-        GoalEntity goalToDelete = goalRepository.findAll().get(0);
         int size = goalRepository.findAll().size();
-        goalRepository.deleteById(goalToDelete.getId());
+
+        goalRepository.deleteById(goal1.getId());
 
         List<GoalEntity> remainingGoals = goalRepository.findAll();
-        BDDAssertions.then(remainingGoals.size()).isEqualTo(size-1);
-        BDDAssertions.then(remainingGoals.contains(goalToDelete)).isFalse();
+
+        BDDAssertions.then(remainingGoals.size()).isEqualTo(size - 1);
+        BDDAssertions.then(
+                remainingGoals.stream()
+                        .anyMatch(g -> g.getId().equals(goal1.getId()))
+        ).isFalse();
     }
 
     @Test

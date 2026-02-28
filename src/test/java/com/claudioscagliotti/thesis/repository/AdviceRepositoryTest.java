@@ -41,24 +41,27 @@ class AdviceRepositoryTest {
         user.setFirstName("Nome");
         user.setLastName("Cognome");
         user.setEmail("@");
-        userRepository.save(user);
+        UserEntity savedUser = userRepository.save(user);
 
         completedAdvice = new AdviceEntity();
-        completedAdvice.setUserEntity(user);
-        completedAdvice.setStatus(AdviceStatusEnum.COMPLETED);
+        completedAdvice.setUserEntity(savedUser);
         completedAdvice.setMovie(movieRepository.findAll().get(0));
+        completedAdvice.setPoints(100);
+        adviceRepository.save(completedAdvice);
+        completedAdvice.setStatus(AdviceStatusEnum.COMPLETED);
         adviceRepository.save(completedAdvice);
 
         uncompletedAdvice1 = new AdviceEntity();
-        uncompletedAdvice1.setUserEntity(user);
-        uncompletedAdvice1.setStatus(AdviceStatusEnum.UNCOMPLETED);
+        uncompletedAdvice1.setUserEntity(savedUser);
         uncompletedAdvice1.setMovie(movieRepository.findAll().get(0));
+        uncompletedAdvice1.setPoints(100);
         adviceRepository.save(uncompletedAdvice1);
 
         uncompletedAdvice2 = new AdviceEntity();
-        uncompletedAdvice2.setUserEntity(user);
-        uncompletedAdvice2.setStatus(AdviceStatusEnum.UNCOMPLETED);
+        uncompletedAdvice2.setUserEntity(savedUser);
+        uncompletedAdvice2.setPoints(100);
         uncompletedAdvice2.setMovie(movieRepository.findAll().get(0));
+        uncompletedAdvice2.setPoints(100);
         adviceRepository.save(uncompletedAdvice2);
 
         adviceRepository.flush();

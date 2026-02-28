@@ -22,7 +22,8 @@ TRUNCATE TABLE
     advice,
     quiz,
     token,
-    app_user
+    app_user,
+	image
 RESTART IDENTITY CASCADE;
 
 -- Seed data respecting all constraints and relationships
