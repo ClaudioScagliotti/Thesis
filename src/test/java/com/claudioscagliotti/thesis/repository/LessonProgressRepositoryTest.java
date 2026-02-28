@@ -99,7 +99,7 @@ class LessonProgressRepositoryTest {
         lesson2.setTitle("Lesson 2");
         lesson2.setTotalCards(4);
         lesson2.setCourseEntity(course1);
-        lesson1.setProgressiveId(2L);
+        lesson2.setProgressiveId(2L);
         lessonRepository.save(lesson2);
 
         // Creazione del progresso delle lezioni

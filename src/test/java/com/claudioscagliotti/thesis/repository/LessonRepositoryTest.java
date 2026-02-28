@@ -39,14 +39,12 @@ class LessonRepositoryTest {
         lesson1 = new LessonEntity();
         lesson1.setCourseEntity(course);
         lesson1.setTitle("Lesson 1");
-        lesson1.setContent("Content 1");
         lesson1.setTotalCards(5);
         lessonRepository.save(lesson1);
 
         lesson2 = new LessonEntity();
         lesson2.setCourseEntity(course);
         lesson2.setTitle("Lesson 2");
-        lesson2.setContent("Content 2");
         lesson2.setTotalCards(3);
         lessonRepository.save(lesson2);
     }

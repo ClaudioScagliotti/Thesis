@@ -2,6 +2,7 @@ package com.claudioscagliotti.thesis.service;
 
 import com.claudioscagliotti.thesis.dto.response.CourseDto;
 import com.claudioscagliotti.thesis.exception.SubscriptionUserException;
+import com.claudioscagliotti.thesis.model.CourseEntity;
 import jakarta.persistence.EntityNotFoundException;
 
 import java.util.List;
@@ -51,4 +52,13 @@ public interface CourseService {
      * @return true if the user is subscribed to the course, false otherwise.
      */
     boolean isNotSubscribed(String username, Long courseId);
+
+    /**
+     * Finds a course by its ID.
+     *
+     * @param courseId The ID of the course to find.
+     * @return CourseEntity representing the course found.
+     * @throws EntityNotFoundException If the course with the given courseId is not found.
+     */
+    CourseEntity findCourseById(Long courseId);
 }

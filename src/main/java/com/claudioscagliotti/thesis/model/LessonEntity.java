@@ -28,8 +28,7 @@ public class LessonEntity {
     @Column(name = "title", nullable = false)
     private String title;
 
-    @Column(name = "content")
-    private String content; // TODO how the content must be splitted in cards?
+
 
     @Column(name = "type", length = 50)
     private String type;
@@ -42,6 +41,16 @@ public class LessonEntity {
 
     @OneToMany(mappedBy = "lesson", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<QuizEntity> quizzes;
+
+    @OneToMany(mappedBy = "lesson", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OrderBy("orderIndex ASC")
+    private List<LessonCardEntity> cards;
+
+    @PrePersist
+    @PreUpdate
+    private void syncTotalCards() {
+        this.totalCards = (cards != null) ? cards.size() : 0;
+    }
 
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(

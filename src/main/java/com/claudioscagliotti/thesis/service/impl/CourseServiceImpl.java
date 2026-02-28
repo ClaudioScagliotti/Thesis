@@ -90,7 +90,7 @@ public class CourseServiceImpl implements CourseService {
      * @return CourseEntity representing the course found.
      * @throws EntityNotFoundException If the course with the given courseId is not found.
      */
-    protected CourseEntity findCourseById(Long courseId) {
+    public CourseEntity findCourseById(Long courseId) {
         return courseRepository.findById(courseId)
                 .orElseThrow(() -> new EntityNotFoundException("Course with id: " + courseId + " not found"));
     }

@@ -11,6 +11,9 @@ import com.claudioscagliotti.thesis.model.UserEntity;
 import com.claudioscagliotti.thesis.repository.LessonProgressRepository;
 import com.claudioscagliotti.thesis.repository.LessonRepository;
 import com.claudioscagliotti.thesis.service.LessonService;
+import com.claudioscagliotti.thesis.service.CourseService;
+import com.claudioscagliotti.thesis.service.UserService;
+import com.claudioscagliotti.thesis.service.LessonProgressService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
@@ -29,10 +32,10 @@ public class LessonServiceImpl implements LessonService {
 
     private final LessonRepository lessonRepository;
     private final LessonProgressRepository lessonProgressRepository;
-    private final CourseServiceImpl courseService;
-    private final UserServiceImpl userService;
+    private final CourseService courseService;
+    private final UserService userService;
     private final LessonMapper lessonMapper;
-    private final LessonProgressServiceImpl lessonProgressService;
+    private final LessonProgressService lessonProgressService;
 
     /**
      * Constructs a LessonService with the specified repositories, services, and mappers.
@@ -45,8 +48,8 @@ public class LessonServiceImpl implements LessonService {
      * @param lessonProgressService    The LessonProgressService to manage lesson progress-related operations.
      */
     public LessonServiceImpl(LessonRepository lessonRepository, LessonProgressRepository lessonProgressRepository,
-                             CourseServiceImpl courseService, UserServiceImpl userService, LessonMapper lessonMapper,
-                             LessonProgressServiceImpl lessonProgressService) {
+                             CourseService courseService, UserService userService, LessonMapper lessonMapper,
+                             LessonProgressService lessonProgressService) {
         this.lessonRepository = lessonRepository;
         this.lessonProgressRepository = lessonProgressRepository;
         this.courseService = courseService;
